@@ -164,7 +164,7 @@ namespace InventoryDB.DAL.EF
 
                 entity.Property(e => e.ReceiptId)
                       .HasColumnName("receipt_id")
-                      .ValueGeneratedOnAdd();   // 👈 обов’язково автоінкремент
+                      .ValueGeneratedOnAdd();  
 
                 entity.Property(e => e.UserId).HasColumnName("user_id");
                 entity.Property(e => e.SupplierId).HasColumnName("supplier_id");
@@ -174,18 +174,18 @@ namespace InventoryDB.DAL.EF
                 // FK до Users
                 entity.HasOne(r => r.User)
                       .WithMany(u => u.Receipts)
-                      .HasForeignKey(r => r.UserId)  // 👈 явний ForeignKey
+                      .HasForeignKey(r => r.UserId)  
                       .OnDelete(DeleteBehavior.Restrict);
 
                 // FK до Suppliers
                 entity.HasOne(r => r.Supplier)
-                      .WithMany(s => s.Receipts)     // 👈 якщо ти додаси ICollection<Receipt> у Supplier
+                      .WithMany(s => s.Receipts)     
                       .HasForeignKey(r => r.SupplierId)
                       .OnDelete(DeleteBehavior.Restrict);
 
                 // FK до ReceiptStatuses
                 entity.HasOne(r => r.Status)
-                      .WithMany(s => s.Receipts)     // 👈 якщо ти додаси ICollection<Receipt> у ReceiptStatus
+                      .WithMany(s => s.Receipts)    
                       .HasForeignKey(r => r.StatusId)
                       .OnDelete(DeleteBehavior.Restrict);
 
@@ -208,7 +208,7 @@ namespace InventoryDB.DAL.EF
                 entity.Property(e => e.Quantity).HasColumnName("quantity");
 
                 entity.HasOne(ri => ri.Product)
-                      .WithMany(p => p.ReceiptItems)   // 👈 тільки цей
+                      .WithMany(p => p.ReceiptItems) 
                       .HasForeignKey(ri => ri.ProductId)
                       .OnDelete(DeleteBehavior.Restrict);
 
